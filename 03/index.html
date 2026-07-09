@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Bodhirukkara Dhamma School</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset ─────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── Tokens ─────────────────────────────────── */
+    :root {
+      --bg:    #ffffff;
+      --ink:   #111111;
+      --dim:   #9ca3af;
+      --rule:  #e8e8e8;
+      --gold:  #c9a96e;       /* signature accent — Buddhist gold */
+      --pdf-red: #d93025;
+    }
+
+    /* ── Base ───────────────────────────────────── */
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont,
+                   'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5.5rem 1.5rem 8rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    .site-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .school-name {
+      font-size: clamp(0.85rem, 3vw, 1.05rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ── Signature element: gold hairline ── */
+    .gold-rule {
+      display: block;
+      width: 2.6rem;
+      height: 1.5px;
+      background: var(--gold);
+      margin: 1.2rem auto 1.1rem;
+    }
+
+    .subtitle {
+      font-size: clamp(0.75rem, 2.2vw, 0.85rem);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    /* ── Main ───────────────────────────────────── */
+    .page-main {
+      width: 100%;
+      max-width: 740px;
+    }
+
+    /* ── Video ──────────────────────────────────── */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;   /* 16 : 9 */
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f3f3f3;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ── PDF Button ─────────────────────────────── */
+    .resource-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.82rem 2rem;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        border-color 0.2s ease,
+        background   0.2s ease,
+        transform    0.18s ease;
+    }
+
+    .pdf-btn:hover {
+      border-color: var(--gold);
+      background: #fefcf7;
+      transform: translateY(-1px);
+    }
+
+    .pdf-btn:active {
+      transform: translateY(0);
+    }
+
+    .pdf-icon {
+      color: var(--pdf-red);
+      flex-shrink: 0;
+    }
+
+    /* ── Responsive tweaks ──────────────────────── */
+    @media (max-width: 480px) {
+      body {
+        padding-top: 3.5rem;
+        padding-bottom: 5rem;
+      }
+
+      .site-header {
+        margin-bottom: 2.5rem;
+      }
+
+      .pdf-btn {
+        padding: 0.78rem 1.5rem;
+        font-size: 0.82rem;
+      }
+    }
+
+    /* ── Respect reduced motion ─────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .pdf-btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ───────────────────────────────── -->
+  <header class="site-header">
+    <h1 class="school-name">Sri Bodhirukkara<br>Dhamma School</h1>
+    <span class="gold-rule" aria-hidden="true"></span>
+    <p class="subtitle">Support Your Exam</p>
+  </header>
+
+  <!-- ── Main Content ──────────────────────────── -->
+  <main class="page-main">
+
+    <!-- Video -->
+    <div class="video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/pri2Tz2BlaE"
+        title="Lesson Video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <!-- PDF Resource -->
+    <div class="resource-row">
+      <a
+        href="YOUR_PDF_NAME.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="pdf-btn">
+
+        <!-- PDF icon (inline SVG, no external dependency) -->
+        <svg
+          class="pdf-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="16" height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="9" y1="13" x2="15" y2="13"/>
+          <line x1="9" y1="17" x2="15" y2="17"/>
+          <line x1="9" y1="9" x2="10" y2="9"/>
+        </svg>
+
+        Open Study Material
+
+      </a>
+    </div>
+
+  </main>
+
+</body>
+</html>
